@@ -12,4 +12,4 @@ Tu repositorio es público: la URL se la das al instructor; compartirla con tus 
 | Nombre completo       | Rosa Maria Andrade Taboada                         |
 | Usuario de GitHub     | rosa2860                                           |
 | URL de mi repositorio | https://github.com/rosa2860/rmat-taller-java-1.git |
-| Fecha                 | **\_**                                             |
+| Fecha                 | 06/12/2026                                             |
