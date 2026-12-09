@@ -62,4 +62,7 @@ public Cuenta(String numero, String titular,
 
         saldo = saldo.subtract(monto);
     }
+
+    public void bloquear() {
+    }
 }

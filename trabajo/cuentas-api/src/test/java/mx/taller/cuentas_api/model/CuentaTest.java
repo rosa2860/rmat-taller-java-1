@@ -156,4 +156,15 @@ class CuentaTest {
         );
     }
 
+    @Test
+    @DisplayName("Ciclo 10: bloquear cambia el estatus")
+    void bloquearCuenta() {
+        cuenta.bloquear();
+
+        assertEquals(
+            EstatusCuenta.BLOQUEADA,
+            cuenta.getEstatus()
+        );
+    }
+
 }
