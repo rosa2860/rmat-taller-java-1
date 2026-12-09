@@ -10,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
@@ -131,6 +132,17 @@ class CuentaTest {
                 assertSaldo("100.00");
             }
         );
+    }
+
+    @Test
+    @DisplayName("Ciclo 8: rechaza cargos superiores al saldo")
+    void cargarSaldoInsuficiente() {
+        assertThrows(
+            SaldoInsuficienteException.class,
+            () -> cuenta.cargar(new BigDecimal("100.01"))
+        );
+
+        assertSaldo("100.00");
     }
 
 
