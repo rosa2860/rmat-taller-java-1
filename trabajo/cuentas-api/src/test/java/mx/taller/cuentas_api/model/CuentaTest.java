@@ -207,4 +207,12 @@ class CuentaTest {
         assertSaldo("100.00");
     }
 
+    @Test
+    @DisplayName("Frontera: cargar todo el saldo deja cero")
+    void cargarTodoElSaldo() {
+        cuenta.cargar(new BigDecimal("100.00"));
+
+        assertSaldo("0.00");
+    }
+
 }
