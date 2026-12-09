@@ -3,12 +3,16 @@ package mx.taller.cuentas_api.model;
 
 import java.math.BigDecimal;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
-import static org.junit.jupiter.api.Assertions.*;
 
 class CuentaTest {
 
@@ -77,6 +81,27 @@ class CuentaTest {
         cuenta.abonar(new BigDecimal("50.00"));
 
         assertSaldo("150.00");
+    }
+
+    @Test
+    @DisplayName("Ciclo 5: rechaza abonos de cero o negativos")
+    void abonarMontoInvalido() {
+        assertAll(
+            () -> {
+                assertThrows(
+                    MontoInvalidoException.class,
+                    () -> cuenta.abonar(BigDecimal.ZERO)
+                );
+                assertSaldo("100.00");
+            },
+            () -> {
+                assertThrows(
+                    MontoInvalidoException.class,
+                    () -> cuenta.abonar(new BigDecimal("-10.00"))
+                );
+                assertSaldo("100.00");
+            }
+        );
     }
 
 
