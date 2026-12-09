@@ -10,12 +10,12 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
+
 import mx.taller.cuentas_api.enums.EstatusCuenta;
 import mx.taller.cuentas_api.exception.CuentaBloqueadaException;
-
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
+import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 
 class CuentaTest {
 
@@ -189,6 +189,19 @@ class CuentaTest {
         assertThrows(
             CuentaBloqueadaException.class,
             () -> cuenta.abonar(new BigDecimal("50.00"))
+        );
+
+        assertSaldo("100.00");
+    }
+
+    @Test
+    @DisplayName("Ciclo 13: una cuenta bloqueada no acepta cargos")
+    void cargarCuentaBloqueada() {
+        cuenta.bloquear();
+
+        assertThrows(
+            CuentaBloqueadaException.class,
+            () -> cuenta.cargar(new BigDecimal("30.00"))
         );
 
         assertSaldo("100.00");
