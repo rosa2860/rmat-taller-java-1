@@ -56,6 +56,8 @@ public Cuenta(String numero, String titular,
 
     public void cargar(BigDecimal monto) {
 
+        validarCuentaActiva();
+
         MontoUtil.validarPositivo(monto);
 
         if (monto.compareTo(saldo) > 0) {
@@ -77,10 +79,10 @@ public Cuenta(String numero, String titular,
 
     private void validarCuentaActiva() {
 
-    if (estatus == EstatusCuenta.BLOQUEADA) {
-        throw new CuentaBloqueadaException(
-            "La cuenta está bloqueada"
-        );
+        if (estatus == EstatusCuenta.BLOQUEADA) {
+            throw new CuentaBloqueadaException(
+                "La cuenta está bloqueada"
+            );
+        }
     }
-}
 }
