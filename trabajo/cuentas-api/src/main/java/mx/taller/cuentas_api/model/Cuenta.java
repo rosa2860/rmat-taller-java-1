@@ -40,6 +40,7 @@ public Cuenta(String numero, String titular,
     }
 
     public void abonar(BigDecimal monto) {
+        saldo = saldo.add(monto);
     }
 
 }
