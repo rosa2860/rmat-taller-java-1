@@ -54,5 +54,6 @@ public Cuenta(String numero, String titular,
 
 
     public void cargar(BigDecimal monto) {
+        saldo = saldo.subtract(monto);
     }
 }
