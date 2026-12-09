@@ -104,5 +104,13 @@ class CuentaTest {
         );
     }
 
+    @Test
+    @DisplayName("Ciclo 6: cargar disminuye el saldo")
+    void cargarDisminuyeSaldo() {
+        cuenta.cargar(new BigDecimal("30.00"));
+
+        assertSaldo("70.00");
+    }
+
 
 }

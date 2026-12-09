@@ -52,4 +52,7 @@ public Cuenta(String numero, String titular,
         saldo = saldo.add(monto);
     }
 
+
+    public void cargar(BigDecimal monto) {
+    }
 }
