@@ -64,5 +64,6 @@ public Cuenta(String numero, String titular,
     }
 
     public void bloquear() {
+        estatus = EstatusCuenta.BLOQUEADA;
     }
 }
