@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 
 import lombok.Getter;
 import mx.taller.cuentas_api.enums.EstatusCuenta;
+import mx.taller.cuentas_api.exception.CuentaBloqueadaException;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
@@ -45,6 +46,9 @@ public Cuenta(String numero, String titular,
     }
 
     public void abonar(BigDecimal monto) {
+
+        validarCuentaActiva();
+
         MontoUtil.validarPositivo(monto);
 
         saldo = saldo.add(monto);
@@ -70,4 +74,13 @@ public Cuenta(String numero, String titular,
      public void desbloquear() {
         estatus = EstatusCuenta.ACTIVA;
     }
+
+    private void validarCuentaActiva() {
+
+    if (estatus == EstatusCuenta.BLOQUEADA) {
+        throw new CuentaBloqueadaException(
+            "La cuenta está bloqueada"
+        );
+    }
+}
 }
