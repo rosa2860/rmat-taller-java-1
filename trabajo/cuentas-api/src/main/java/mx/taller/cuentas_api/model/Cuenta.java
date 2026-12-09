@@ -3,25 +3,24 @@ package mx.taller.cuentas_api.model;
 
 import java.math.BigDecimal;
 
+import lombok.Getter;
+
+@Getter
 public class Cuenta {
+
+    private Long id;
+    private String numero;
+    private String titular;
+    private BigDecimal saldo;
 
     public Cuenta(String numero, String titular,
                   BigDecimal saldoInicial) {
+        this.numero = numero;
+        this.titular = titular;
+        this.saldo = saldoInicial;
     }
 
-    public Long getId() {
-        return null;
-    }
-
-    public String getNumero() {
-        return null;
-    }
-
-    public String getTitular() {
-        return null;
-    }
-
-    public BigDecimal getSaldo() {
-        return BigDecimal.ZERO;
+    public void setId(Long id) {
+        this.id = id;
     }
 }
