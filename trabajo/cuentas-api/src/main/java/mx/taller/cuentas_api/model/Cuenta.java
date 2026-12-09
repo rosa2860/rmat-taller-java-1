@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 import lombok.Getter;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
+import mx.taller.cuentas_api.util.MontoUtil;
 
 @Getter
 public class Cuenta {
@@ -40,28 +41,13 @@ public Cuenta(String numero, String titular,
     }
 
     public void abonar(BigDecimal monto) {
-
-        if (monto == null ||
-            monto.compareTo(BigDecimal.ZERO) <= 0) {
-
-            throw new MontoInvalidoException(
-                "El monto debe ser mayor que cero"
-            );
-        }
+        MontoUtil.validarPositivo(monto);
 
         saldo = saldo.add(monto);
     }
 
-
     public void cargar(BigDecimal monto) {
-
-        if (monto == null ||
-            monto.compareTo(BigDecimal.ZERO) <= 0) {
-
-            throw new MontoInvalidoException(
-                "El monto debe ser mayor que cero"
-            );
-        }
+        MontoUtil.validarPositivo(monto);
 
         saldo = saldo.subtract(monto);
     }
