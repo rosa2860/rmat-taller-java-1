@@ -38,4 +38,8 @@ public Cuenta(String numero, String titular,
     public void setId(Long id) {
         this.id = id;
     }
+
+    public void abonar(BigDecimal monto) {
+    }
+
 }

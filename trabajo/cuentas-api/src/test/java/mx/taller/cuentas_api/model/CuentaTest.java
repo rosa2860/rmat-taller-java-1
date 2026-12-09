@@ -71,6 +71,13 @@ class CuentaTest {
         );
     }
 
+    @Test
+    @DisplayName("Ciclo 4: abonar aumenta el saldo")
+    void abonarAumentaSaldo() {
+        cuenta.abonar(new BigDecimal("50.00"));
+
+        assertSaldo("150.00");
+    }
 
 
 }
