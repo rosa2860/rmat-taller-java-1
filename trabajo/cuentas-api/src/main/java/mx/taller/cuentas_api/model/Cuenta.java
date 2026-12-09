@@ -67,6 +67,7 @@ public Cuenta(String numero, String titular,
         estatus = EstatusCuenta.BLOQUEADA;
     }
 
-        public void desbloquear() {
+     public void desbloquear() {
+        estatus = EstatusCuenta.ACTIVA;
     }
 }
