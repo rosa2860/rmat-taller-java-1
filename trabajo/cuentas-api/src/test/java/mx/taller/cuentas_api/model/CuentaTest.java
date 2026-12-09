@@ -167,4 +167,17 @@ class CuentaTest {
         );
     }
 
+    @Test
+    @DisplayName("Ciclo 11: desbloquear devuelve el estatus activo")
+    void desbloquearCuenta() {
+        cuenta.bloquear();
+
+        cuenta.desbloquear();
+
+        assertEquals(
+            EstatusCuenta.ACTIVA,
+            cuenta.getEstatus()
+        );
+    }
+
 }
