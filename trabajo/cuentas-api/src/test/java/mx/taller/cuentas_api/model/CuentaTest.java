@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import mx.taller.cuentas_api.exception.DatoInvalidoException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -39,4 +40,23 @@ class CuentaTest {
             () -> assertNull(cuenta.getId())
         );
     }
+
+    @Test
+    @DisplayName("Ciclo 2: el titular es obligatorio")
+    void titularInvalido() {
+        assertAll(
+            () -> assertThrows(
+                DatoInvalidoException.class,
+                () -> new Cuenta(
+                    "1000000000", "  ", BigDecimal.ZERO)
+            ),
+            () -> assertThrows(
+                DatoInvalidoException.class,
+                () -> new Cuenta(
+                    "1000000000", null, BigDecimal.ZERO)
+            )
+        );
+    }
+
+
 }
