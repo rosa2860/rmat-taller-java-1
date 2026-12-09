@@ -112,5 +112,26 @@ class CuentaTest {
         assertSaldo("70.00");
     }
 
+    @Test
+    @DisplayName("Ciclo 7: rechaza cargos de cero o negativos")
+    void cargarMontoInvalido() {
+        assertAll(
+            () -> {
+                assertThrows(
+                    MontoInvalidoException.class,
+                    () -> cuenta.cargar(BigDecimal.ZERO)
+                );
+                assertSaldo("100.00");
+            },
+            () -> {
+                assertThrows(
+                    MontoInvalidoException.class,
+                    () -> cuenta.cargar(new BigDecimal("-10.00"))
+                );
+                assertSaldo("100.00");
+            }
+        );
+    }
+
 
 }
