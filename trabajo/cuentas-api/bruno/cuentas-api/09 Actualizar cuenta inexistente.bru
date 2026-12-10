@@ -1,0 +1,22 @@
+meta {
+  name: 09 Actualizar cuenta inexistente
+  type: http
+  seq: 9
+}
+
+put {
+  url: {{baseUrl}}/cuentas/99
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "titular": "Ana María López"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
