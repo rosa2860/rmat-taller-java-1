@@ -2,6 +2,7 @@
 package mx.taller.cuentas_api.service.impl;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
@@ -22,6 +23,7 @@ import mx.taller.cuentas_api.exception.CuentaNoEncontradaException;
 import mx.taller.cuentas_api.model.Cuenta;
 import mx.taller.cuentas_api.repository.CuentaRepository;
 import mx.taller.cuentas_api.service.NumeroCuentaService;
+
 //import static org.junit.jupiter.api.Assertions.*;
 //import static org.mockito.Mockito.*;
 
@@ -99,5 +101,32 @@ class CuentaServiceImplTest {
             CuentaNoEncontradaException.class,
             () -> cuentaService.consultar(99L)
         );
+    }
+
+    @Test
+    @DisplayName("P4: listar devuelve las cuentas del repositorio")
+    void listarCuentas() {
+
+        Cuenta cuenta1 = new Cuenta(
+            "1000000000",
+            "Ana López",
+            new BigDecimal("100.00")
+        );
+
+        Cuenta cuenta2 = new Cuenta(
+            "1000000001",
+            "Juan Pérez",
+            new BigDecimal("200.00")
+        );
+
+        cuenta1.setId(1L);
+        cuenta2.setId(2L);
+
+        when(cuentaRepository.findAll())
+            .thenReturn(List.of(cuenta1, cuenta2));
+
+        List<Cuenta> resultado = cuentaService.listar();
+
+        assertEquals(2, resultado.size());
     }
 }
