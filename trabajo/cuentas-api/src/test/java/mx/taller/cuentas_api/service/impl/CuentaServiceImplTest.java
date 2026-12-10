@@ -21,6 +21,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import mx.taller.cuentas_api.exception.CuentaConSaldoException;
 import mx.taller.cuentas_api.exception.CuentaNoEncontradaException;
 import mx.taller.cuentas_api.model.Cuenta;
 import mx.taller.cuentas_api.repository.CuentaRepository;
@@ -214,5 +215,29 @@ class CuentaServiceImplTest {
         cuentaService.cerrar(1L);
 
         verify(cuentaRepository).deleteById(1L);
+    }
+
+    @Test
+    @DisplayName("P9: no se puede cerrar una cuenta con saldo")
+    void cerrarCuentaConSaldo() {
+
+        Cuenta cuenta = new Cuenta(
+            "1000000000",
+            "Ana López",
+            new BigDecimal("100.00")
+        );
+
+        cuenta.setId(1L);
+
+        when(cuentaRepository.findById(1L))
+            .thenReturn(Optional.of(cuenta));
+
+        assertThrows(
+            CuentaConSaldoException.class,
+            () -> cuentaService.cerrar(1L)
+        );
+
+        verify(cuentaRepository, never())
+            .deleteById(anyLong());
     }
 }
