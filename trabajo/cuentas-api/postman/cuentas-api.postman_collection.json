@@ -1,0 +1,15 @@
+{
+  "info": {
+    "name": "cuentas-api",
+    "description": "Colección del taller Java Full Practice. Variable baseUrl = http://localhost:8081. Los ids dependen del orden: después de reiniciar la aplicación, envía las peticiones en orden, de la 01 a la 12.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081",
+      "type": "string"
+    }
+  ]
+}
