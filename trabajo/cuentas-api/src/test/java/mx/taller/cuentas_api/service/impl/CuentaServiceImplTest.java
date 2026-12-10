@@ -13,6 +13,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import static org.mockito.Mockito.never;
@@ -177,5 +178,21 @@ class CuentaServiceImplTest {
         );
 
         verify(cuentaRepository).save(cuenta);
+    }
+
+    @Test
+    @DisplayName("P7: cerrar cuenta inexistente no elimina")
+    void cerrarCuentaInexistente() {
+
+        when(cuentaRepository.findById(99L))
+            .thenReturn(Optional.empty());
+
+        assertThrows(
+            CuentaNoEncontradaException.class,
+            () -> cuentaService.cerrar(99L)
+        );
+
+        verify(cuentaRepository, never())
+            .deleteById(anyLong());
     }
 }
