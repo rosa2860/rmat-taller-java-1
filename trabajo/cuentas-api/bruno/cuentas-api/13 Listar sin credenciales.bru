@@ -1,0 +1,27 @@
+meta {
+  name: 13 Listar sin credenciales
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/cuentas
+  body: none
+  auth: none
+}
+
+tests {
+  test("El código HTTP debe ser 401", function () {
+      expect(res.getStatus()).to.equal(401);
+  });
+  
+  test("El servidor solicita autenticación básica", function () {
+      expect(res.getHeader("www-authenticate"))
+          .to.include("Basic");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
