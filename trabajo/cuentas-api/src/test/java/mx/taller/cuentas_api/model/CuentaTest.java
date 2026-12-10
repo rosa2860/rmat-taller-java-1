@@ -215,4 +215,16 @@ class CuentaTest {
         assertSaldo("0.00");
     }
 
+    @Test
+    @DisplayName("Ciclo 14: actualizar el titular")
+    void actualizarTitular() {
+
+        cuenta.actualizarTitular("Ana María López");
+
+        assertEquals(
+            "Ana María López",
+            cuenta.getTitular()
+        );
+    }
+
 }
