@@ -1,5 +1,8 @@
 package mx.taller.cuentas_api.service.impl;
 
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.mockito.Mockito.when;
+
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -63,4 +66,6 @@ public class CuentaServiceImpl implements CuentaService {
     public void cerrar(Long id) {
         throw new UnsupportedOperationException("Pendiente: cerrar");
     }
+
+    
 }

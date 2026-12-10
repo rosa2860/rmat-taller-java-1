@@ -2,9 +2,11 @@
 package mx.taller.cuentas_api.service.impl;
 
 import java.math.BigDecimal;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -60,5 +62,25 @@ class CuentaServiceImplTest {
 
         verify(numeroCuentaService).siguiente();
         verify(cuentaRepository).save(any(Cuenta.class));
+    }
+
+    @Test
+    @DisplayName("P2: consultar devuelve una cuenta existente")
+    void consultarCuentaExistente() {
+
+        Cuenta cuenta = new Cuenta(
+            "1000000000",
+            "Ana López",
+            new BigDecimal("100.00")
+        );
+
+        cuenta.setId(1L);
+
+        when(cuentaRepository.findById(1L))
+            .thenReturn(Optional.of(cuenta));
+
+        Cuenta resultado = cuentaService.consultar(1L);
+
+        assertSame(cuenta, resultado);
     }
 }
