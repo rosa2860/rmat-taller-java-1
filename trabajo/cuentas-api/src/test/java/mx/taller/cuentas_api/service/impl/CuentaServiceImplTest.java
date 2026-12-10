@@ -15,6 +15,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import static org.mockito.ArgumentMatchers.any;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -128,5 +129,22 @@ class CuentaServiceImplTest {
         List<Cuenta> resultado = cuentaService.listar();
 
         assertEquals(2, resultado.size());
+    }
+
+    @Test
+    @DisplayName("P5: actualizar cuenta inexistente no guarda")
+    void actualizarCuentaInexistente() {
+
+        when(cuentaRepository.findById(99L))
+            .thenReturn(Optional.empty());
+
+        assertThrows(
+            CuentaNoEncontradaException.class,
+            () -> cuentaService.actualizarTitular(
+                99L, "Ana María López")
+        );
+
+        verify(cuentaRepository, never())
+            .save(any(Cuenta.class));
     }
 }
