@@ -7,7 +7,12 @@ meta {
 get {
   url: {{baseUrl}}/cuentas
   body: none
-  auth: inherit
+  auth: basic
+}
+
+auth:basic {
+  username: taller
+  password: taller123
 }
 
 tests {
