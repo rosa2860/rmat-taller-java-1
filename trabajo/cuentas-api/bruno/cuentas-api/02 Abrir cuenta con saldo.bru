@@ -1,0 +1,23 @@
+meta {
+  name: 02 Abrir cuenta con saldo
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/cuentas
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "titular": "Ana López",
+      "saldoInicial": 100.00
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

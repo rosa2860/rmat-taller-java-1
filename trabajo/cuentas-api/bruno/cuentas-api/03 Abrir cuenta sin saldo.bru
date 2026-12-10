@@ -1,0 +1,23 @@
+meta {
+  name: 03 Abrir cuenta sin saldo
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/cuentas
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "titular": "Bea Ruiz",
+      "saldoInicial": 0
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

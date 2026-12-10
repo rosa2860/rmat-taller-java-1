@@ -1,0 +1,28 @@
+meta {
+  name: 04 Abrir con titular vacío
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/cuentas
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+      "titular": "",
+      "saldoInicial": 50
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
