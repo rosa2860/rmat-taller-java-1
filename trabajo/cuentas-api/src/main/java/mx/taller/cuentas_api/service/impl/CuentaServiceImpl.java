@@ -63,11 +63,15 @@ public class CuentaServiceImpl implements CuentaService {
     public void cerrar(Long id) {
         throw new UnsupportedOperationException("Pendiente: cerrar");
     }
-
+    
     @Override
     public Cuenta actualizarTitular(Long id, String titular) {
 
-        return consultar(id);
+        Cuenta cuenta = consultar(id);
+
+        cuenta.actualizarTitular(titular);
+
+        return cuentaRepository.save(cuenta);
     }
 
     
