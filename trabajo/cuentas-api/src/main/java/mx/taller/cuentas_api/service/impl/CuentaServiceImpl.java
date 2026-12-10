@@ -61,7 +61,10 @@ public class CuentaServiceImpl implements CuentaService {
 
     @Override
     public void cerrar(Long id) {
+
         consultar(id);
+
+        cuentaRepository.deleteById(id);
     }
 
     @Override
