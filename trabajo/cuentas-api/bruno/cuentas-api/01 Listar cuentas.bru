@@ -10,6 +10,12 @@ get {
   auth: inherit
 }
 
+tests {
+  test("El código HTTP debe ser 200", function () {
+        expect(res.getStatus()).to.equal(200);
+  });
+}
+
 settings {
   encodeUrl: true
   timeout: 0
