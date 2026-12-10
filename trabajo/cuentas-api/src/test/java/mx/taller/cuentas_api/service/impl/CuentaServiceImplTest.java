@@ -147,4 +147,35 @@ class CuentaServiceImplTest {
         verify(cuentaRepository, never())
             .save(any(Cuenta.class));
     }
+
+    @Test
+    @DisplayName("P6: actualizar titular modifica y guarda la cuenta")
+    void actualizarTitularExistente() {
+
+        Cuenta cuenta = new Cuenta(
+            "1000000000",
+            "Ana López",
+            new BigDecimal("100.00")
+        );
+
+        cuenta.setId(1L);
+
+        when(cuentaRepository.findById(1L))
+            .thenReturn(Optional.of(cuenta));
+
+        when(cuentaRepository.save(cuenta))
+            .thenReturn(cuenta);
+
+        Cuenta resultado = cuentaService.actualizarTitular(
+            1L,
+            "Ana María López"
+        );
+
+        assertEquals(
+            "Ana María López",
+            resultado.getTitular()
+        );
+
+        verify(cuentaRepository).save(cuenta);
+    }
 }
