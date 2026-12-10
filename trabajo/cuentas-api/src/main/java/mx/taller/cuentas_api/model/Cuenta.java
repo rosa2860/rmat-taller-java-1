@@ -87,5 +87,6 @@ public Cuenta(String numero, String titular,
     }
 
     public void actualizarTitular(String titular) {
+        this.titular = titular;
     }
 }
