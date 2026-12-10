@@ -227,4 +227,36 @@ class CuentaTest {
         );
     }
 
+    @Test
+    @DisplayName("Ciclo 15: rechaza titular vacío o nulo")
+    void actualizarTitularInvalido() {
+
+        String titularOriginal = cuenta.getTitular();
+
+        assertAll(
+            () -> {
+                assertThrows(
+                    DatoInvalidoException.class,
+                    () -> cuenta.actualizarTitular("")
+                );
+
+                assertEquals(
+                    titularOriginal,
+                    cuenta.getTitular()
+                );
+            },
+            () -> {
+                assertThrows(
+                    DatoInvalidoException.class,
+                    () -> cuenta.actualizarTitular(null)
+                );
+
+                assertEquals(
+                    titularOriginal,
+                    cuenta.getTitular()
+                );
+            }
+        );
+    }
+
 }
