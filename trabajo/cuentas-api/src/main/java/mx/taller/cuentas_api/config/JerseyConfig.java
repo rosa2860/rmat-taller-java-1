@@ -1,0 +1,22 @@
+
+package mx.taller.cuentas_api.config;
+
+import org.glassfish.jersey.server.ResourceConfig;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import mx.taller.cuentas_api.resource.CuentaResource;
+
+@Configuration
+public class JerseyConfig {
+
+    @Bean
+    public ResourceConfig resourceConfig() {
+
+        ResourceConfig config = new ResourceConfig();
+
+        config.register(CuentaResource.class);
+
+        return config;
+    }
+}
