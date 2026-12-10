@@ -7,6 +7,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -17,9 +18,12 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import mx.taller.cuentas_api.exception.CuentaNoEncontradaException;
 import mx.taller.cuentas_api.model.Cuenta;
 import mx.taller.cuentas_api.repository.CuentaRepository;
 import mx.taller.cuentas_api.service.NumeroCuentaService;
+//import static org.junit.jupiter.api.Assertions.*;
+//import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class CuentaServiceImplTest {
@@ -82,5 +86,18 @@ class CuentaServiceImplTest {
         Cuenta resultado = cuentaService.consultar(1L);
 
         assertSame(cuenta, resultado);
+    }
+
+    @Test
+    @DisplayName("P3: consultar una cuenta inexistente lanza excepción")
+    void consultarCuentaInexistente() {
+
+        when(cuentaRepository.findById(99L))
+            .thenReturn(Optional.empty());
+
+        assertThrows(
+            CuentaNoEncontradaException.class,
+            () -> cuentaService.consultar(99L)
+        );
     }
 }
