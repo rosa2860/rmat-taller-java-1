@@ -1,0 +1,15 @@
+meta {
+  name: 11 Cerrar cuenta sin saldo
+  type: http
+  seq: 11
+}
+
+delete {
+  url: {{baseUrl}}/cuentas/2
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

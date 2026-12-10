@@ -6,6 +6,7 @@ import java.net.URI;
 import org.springframework.stereotype.Component;
 
 import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.PUT;
@@ -68,5 +69,14 @@ public class CuentaResource {
         );
 
         return Response.ok(cuenta).build();
+    }
+
+    @DELETE
+    @Path("/{id}")
+    public Response cerrar(@PathParam("id") Long id) {
+
+        cuentaService.cerrar(id);
+
+        return Response.noContent().build();
     }
 }

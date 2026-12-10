@@ -1,0 +1,15 @@
+meta {
+  name: 12 Cerrar cuenta inexistente
+  type: http
+  seq: 12
+}
+
+delete {
+  url: {{baseUrl}}/cuentas/99
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
