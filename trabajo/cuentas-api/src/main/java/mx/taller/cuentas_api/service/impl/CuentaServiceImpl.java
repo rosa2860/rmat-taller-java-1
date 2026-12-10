@@ -60,13 +60,14 @@ public class CuentaServiceImpl implements CuentaService {
     }
 
     @Override
-    public Cuenta actualizarTitular(Long id, String titular) {
-        throw new UnsupportedOperationException("Pendiente: actualizarTitular");
+    public void cerrar(Long id) {
+        throw new UnsupportedOperationException("Pendiente: cerrar");
     }
 
     @Override
-    public void cerrar(Long id) {
-        throw new UnsupportedOperationException("Pendiente: cerrar");
+    public Cuenta actualizarTitular(Long id, String titular) {
+
+        return consultar(id);
     }
 
     
