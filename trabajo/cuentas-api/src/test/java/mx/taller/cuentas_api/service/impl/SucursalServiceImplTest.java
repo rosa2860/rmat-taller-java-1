@@ -18,6 +18,7 @@ import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import mx.taller.cuentas_api.exception.ClaveDuplicadaException;
+import mx.taller.cuentas_api.exception.SucursalNoEncontradaException;
 import mx.taller.cuentas_api.model.Sucursal;
 import mx.taller.cuentas_api.repository.SucursalRepository;
 
@@ -122,4 +123,19 @@ class SucursalServiceImplTest {
         verify(sucursalRepository).findById(1L);
     }
 
+
+    @Test
+    @DisplayName("P4: buscar una sucursal inexistente")
+    void buscarSucursalNoEncontrada() {
+
+        when(sucursalRepository.findById(99L))
+            .thenReturn(Optional.empty());
+
+        assertThrows(
+            SucursalNoEncontradaException.class,
+            () -> sucursalService.buscarPorId(99L)
+        );
+
+        verify(sucursalRepository).findById(99L);
+    }
 }
