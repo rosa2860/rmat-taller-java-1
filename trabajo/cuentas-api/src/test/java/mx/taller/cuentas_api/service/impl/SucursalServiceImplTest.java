@@ -4,16 +4,19 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import static org.mockito.ArgumentMatchers.any;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import mx.taller.cuentas_api.exception.ClaveDuplicadaException;
 import mx.taller.cuentas_api.model.Sucursal;
 import mx.taller.cuentas_api.repository.SucursalRepository;
 
@@ -60,5 +63,37 @@ class SucursalServiceImplTest {
         verify(sucursalRepository).findByClave("SUC-001");
         verify(sucursalRepository).save(any(Sucursal.class));
     }
+
+
+    @Test
+    @DisplayName("P2: rechazar una clave duplicada")
+    void rechazarClaveDuplicada() {
+
+        Sucursal existente = new Sucursal(
+            "SUC-001",
+            "Sucursal Centro",
+            "Ciudad de México"
+        );
+
+        existente.setId(1L);
+
+        when(sucursalRepository.findByClave("SUC-001"))
+            .thenReturn(Optional.of(existente));
+
+        assertThrows(
+            ClaveDuplicadaException.class,
+            () -> sucursalService.crear(
+                "SUC-001",
+                "Sucursal Norte",
+                "Monterrey"
+            )
+        );
+
+        verify(sucursalRepository).findByClave("SUC-001");
+
+        verify(sucursalRepository, never())
+            .save(any(Sucursal.class));
+    }
+
 
 }
