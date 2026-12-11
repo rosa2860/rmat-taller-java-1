@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import mx.taller.cuentas_api.exception.ClaveDuplicadaException;
 import mx.taller.cuentas_api.model.Sucursal;
 import mx.taller.cuentas_api.repository.SucursalRepository;
 import mx.taller.cuentas_api.service.SucursalService;
@@ -19,11 +20,15 @@ public class SucursalServiceImpl implements SucursalService {
         this.sucursalRepository = sucursalRepository;
     }
 
+
     @Override
     public Sucursal crear(
             String clave, String nombre, String ciudad) {
 
-        sucursalRepository.findByClave(clave);
+        if (sucursalRepository.findByClave(clave).isPresent()) {
+
+            throw new ClaveDuplicadaException(clave);
+        }
 
         Sucursal sucursal = new Sucursal(
             clave, nombre, ciudad
@@ -31,6 +36,7 @@ public class SucursalServiceImpl implements SucursalService {
 
         return sucursalRepository.save(sucursal);
     }
+
 
     @Override
     public Sucursal buscarPorId(Long id) {
