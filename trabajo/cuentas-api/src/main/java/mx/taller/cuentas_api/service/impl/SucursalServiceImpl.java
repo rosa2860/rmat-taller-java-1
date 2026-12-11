@@ -1,0 +1,53 @@
+package mx.taller.cuentas_api.service.impl;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import mx.taller.cuentas_api.model.Sucursal;
+import mx.taller.cuentas_api.repository.SucursalRepository;
+import mx.taller.cuentas_api.service.SucursalService;
+
+@Service
+public class SucursalServiceImpl implements SucursalService {
+
+    private final SucursalRepository sucursalRepository;
+
+    public SucursalServiceImpl(
+            SucursalRepository sucursalRepository) {
+
+        this.sucursalRepository = sucursalRepository;
+    }
+
+    @Override
+    public Sucursal crear(
+            String clave, String nombre, String ciudad) {
+
+        throw new UnsupportedOperationException("Pendiente");
+    }
+
+    @Override
+    public Sucursal buscarPorId(Long id) {
+
+        throw new UnsupportedOperationException("Pendiente");
+    }
+
+    @Override
+    public List<Sucursal> listar() {
+
+        throw new UnsupportedOperationException("Pendiente");
+    }
+
+    @Override
+    public Sucursal actualizar(
+            Long id, String nombre, String ciudad) {
+
+        throw new UnsupportedOperationException("Pendiente");
+    }
+
+    @Override
+    public void eliminar(Long id) {
+
+        throw new UnsupportedOperationException("Pendiente");
+    }
+}
