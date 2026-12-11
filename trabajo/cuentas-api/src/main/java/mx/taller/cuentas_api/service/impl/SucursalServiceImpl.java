@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import mx.taller.cuentas_api.exception.ClaveDuplicadaException;
+import mx.taller.cuentas_api.exception.SucursalNoEncontradaException;
 import mx.taller.cuentas_api.model.Sucursal;
 import mx.taller.cuentas_api.repository.SucursalRepository;
 import mx.taller.cuentas_api.service.SucursalService;
@@ -41,7 +42,9 @@ public class SucursalServiceImpl implements SucursalService {
     public Sucursal buscarPorId(Long id) {
 
         return sucursalRepository.findById(id)
-            .orElse(null);
+            .orElseThrow(
+                () -> new SucursalNoEncontradaException(id)
+            );
     }
 
     @Override
