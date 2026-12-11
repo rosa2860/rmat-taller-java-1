@@ -1,0 +1,42 @@
+meta {
+  name: 20 Actualizar sucursal
+  type: http
+  seq: 20
+}
+
+put {
+  url: {{baseUrl}}/sucursales/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "nombre": "Sucursal Centro Renovada",
+      "ciudad": "Puebla"
+  }
+}
+
+tests {
+  test("Actualizar sucursal devuelve 200", function () {
+      expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("El nombre y la ciudad fueron actualizados", function () {
+      expect(res.getBody().nombre)
+          .to.equal("Sucursal Centro Renovada");
+  
+      expect(res.getBody().ciudad)
+          .to.equal("Puebla");
+  });
+  
+  test("La clave original no cambia", function () {
+      expect(res.getBody().clave)
+          .to.equal("SUC-001");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

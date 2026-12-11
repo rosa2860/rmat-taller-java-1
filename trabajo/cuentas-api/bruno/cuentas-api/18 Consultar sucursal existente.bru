@@ -1,0 +1,26 @@
+meta {
+  name: 18 Consultar sucursal existente
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{baseUrl}}/sucursales/1
+  body: none
+  auth: inherit
+}
+
+tests {
+  test("Consultar sucursal devuelve 200", function () {
+      expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("La clave de la sucursal es correcta", function () {
+      expect(res.getBody().clave).to.equal("SUC-001");
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

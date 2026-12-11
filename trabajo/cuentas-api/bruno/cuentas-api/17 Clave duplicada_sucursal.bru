@@ -1,0 +1,30 @@
+meta {
+  name: 17 Clave duplicada_sucursal
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{baseUrl}}/sucursales
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "clave": "SUC-001",
+      "nombre": "Sucursal Norte",
+      "ciudad": "Monterrey"
+  }
+}
+
+tests {
+  test("La clave duplicada devuelve 409", function () {
+      expect(res.getStatus()).to.equal(409);
+  });
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
