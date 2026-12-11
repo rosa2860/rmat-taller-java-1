@@ -4,6 +4,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -95,5 +96,30 @@ class SucursalServiceImplTest {
             .save(any(Sucursal.class));
     }
 
+
+    @Test
+    @DisplayName("P3: buscar una sucursal por ID existente")
+    void buscarSucursalPorIdCorrectamente() {
+
+        Sucursal sucursal = new Sucursal(
+            "SUC-001",
+            "Sucursal Centro",
+            "Ciudad de México"
+        );
+
+        sucursal.setId(1L);
+
+        when(sucursalRepository.findById(1L))
+            .thenReturn(Optional.of(sucursal));
+
+        Sucursal resultado =
+            sucursalService.buscarPorId(1L);
+
+        assertSame(sucursal, resultado);
+        assertEquals(1L, resultado.getId());
+        assertEquals("SUC-001", resultado.getClave());
+
+        verify(sucursalRepository).findById(1L);
+    }
 
 }
