@@ -50,19 +50,25 @@ public class SucursalServiceImpl implements SucursalService {
     @Override
     public List<Sucursal> listar() {
 
-        throw new UnsupportedOperationException("Pendiente");
+        return sucursalRepository.findAll();
     }
 
     @Override
     public Sucursal actualizar(
             Long id, String nombre, String ciudad) {
 
-        throw new UnsupportedOperationException("Pendiente");
+        Sucursal sucursal = buscarPorId(id);
+
+        sucursal.actualizar(nombre, ciudad);
+
+        return sucursalRepository.save(sucursal);
     }
 
     @Override
     public void eliminar(Long id) {
 
-        throw new UnsupportedOperationException("Pendiente");
+        buscarPorId(id);
+
+        sucursalRepository.deleteById(id);
     }
 }
