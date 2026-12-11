@@ -37,11 +37,11 @@ public class SucursalServiceImpl implements SucursalService {
         return sucursalRepository.save(sucursal);
     }
 
-
     @Override
     public Sucursal buscarPorId(Long id) {
 
-        throw new UnsupportedOperationException("Pendiente");
+        return sucursalRepository.findById(id)
+            .orElse(null);
     }
 
     @Override
