@@ -23,7 +23,13 @@ public class SucursalServiceImpl implements SucursalService {
     public Sucursal crear(
             String clave, String nombre, String ciudad) {
 
-        throw new UnsupportedOperationException("Pendiente");
+        sucursalRepository.findByClave(clave);
+
+        Sucursal sucursal = new Sucursal(
+            clave, nombre, ciudad
+        );
+
+        return sucursalRepository.save(sucursal);
     }
 
     @Override
